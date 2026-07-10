@@ -332,6 +332,52 @@ body {
   text-align: center; max-width: 700px; margin: 0 auto 50px;
   font-size: 18.75px; color: #6B5A3A; font-weight: 600; line-height: 2;
 }
+
+/* 家居代际演进 */
+.gen-title {
+  text-align: center; font-size: 22.5px; font-weight: 700; color: #8B6914;
+  margin-bottom: 36px;
+}
+.gen-timeline {
+  display: flex; align-items: stretch; justify-content: center;
+  gap: 0; max-width: 960px; margin: 0 auto 56px; flex-wrap: wrap;
+}
+.gen-card {
+  flex: 1; min-width: 280px; border-radius: 16px; padding: 32px 28px;
+  text-align: center; border: 1px solid rgba(139,105,20,0.12);
+  background: rgba(250,245,235,0.88);
+}
+.gen-old { background: rgba(230,225,215,0.70); }
+.gen-new {
+  background: rgba(139,105,20,0.06);
+  border-color: rgba(139,105,20,0.28);
+}
+.gen-label {
+  display: inline-block; padding: 4px 16px; border-radius: 20px;
+  font-size: 15px; font-weight: 700; margin-bottom: 14px;
+}
+.gen-old .gen-label { background: rgba(160,150,130,0.25); color: #8A7A60; }
+.gen-new .gen-label { background: rgba(139,105,20,0.18); color: #8B6914; }
+.gen-icon { font-size: 42px; margin-bottom: 12px; }
+.gen-card h4 {
+  color: #8B6914; font-size: 19px; font-weight: 700; margin-bottom: 12px;
+}
+.gen-card p {
+  color: #6B5A3A; font-size: 16px; font-weight: 600; line-height: 1.9;
+}
+.gen-arrow-box {
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; padding: 0 20px;
+}
+.gen-arrow {
+  font-size: 36px; font-weight: bold; color: #8B6914;
+}
+.gen-leap {
+  font-size: 15px; font-weight: 700; color: #8B6914;
+  background: rgba(139,105,20,0.10); padding: 2px 12px;
+  border-radius: 12px; margin-top: 4px;
+}
+
 .inspire-grid {
   display: grid; grid-template-columns: 1fr 1fr;
   gap: 30px; max-width: 1100px; margin: 0 auto;
@@ -351,25 +397,6 @@ body {
 .inspire-card-body p {
   color: #6B5A3A; font-size: 16.25px; font-weight: 600; line-height: 1.8;
 }
-.inspire-timeline {
-  display: flex; align-items: center; justify-content: center; gap: 0;
-  margin-top: 50px; flex-wrap: wrap;
-}
-.inspire-step {
-  text-align: center; padding: 25px 20px; min-width: 140px;
-}
-.inspire-step .step-icon {
-  width: 56px; height: 56px; background: rgba(139,105,20,0.10);
-  border-radius: 50%; display: flex; align-items: center; justify-content: center;
-  margin: 0 auto 12px; font-size: 28px;
-}
-.inspire-step .step-title {
-  color: #8B6914; font-size: 17.5px; font-weight: 700;
-}
-.inspire-step .step-desc {
-  color: #9A8A6A; font-size: 15px; font-weight: 600; margin-top: 6px;
-}
-.inspire-arrow { color: #8B6914; font-size: 28px; font-weight: bold; margin: 0 4px; }
 
 /* ===== Footer ===== */
 .footer {
@@ -449,10 +476,6 @@ body {
         <div class="stat-label">种传感器</div>
       </div>
       <div class="stat-item">
-        <div class="stat-num">4 层</div>
-        <div class="stat-label">系统架构</div>
-      </div>
-      <div class="stat-item">
         <div class="stat-num">100%</div>
         <div class="stat-label">实时数据</div>
       </div>
@@ -472,9 +495,30 @@ body {
   </div>
 
   <div class="inspire-intro">
-    在科技飞速发展的今天，建筑不应该只是冰冷的钢筋水泥。<br>
-    我们想赋予建筑<span class="hl">"神经系统"</span>——让它能感知温度、湿度、空气质量，<br>
-    甚至能自动调节环境。这就是<span class="hl">智能建筑监测系统</span>诞生的初衷。
+    你家的地暖、新风、空调是不是都挺好的？<br>
+    但有个问题——<span class="hl">它们互相不认识</span>，都得你自己去开关、去调温度。<br>
+    我们就在想：能不能让房子<span class="hl">自己"感觉"</span>，然后自己动起来？
+  </div>
+
+  <!-- 家居代际演进 -->
+  <div class="gen-title">从第四代到第五代，房子变聪明了</div>
+  <div class="gen-timeline">
+    <div class="gen-card gen-old">
+      <div class="gen-label">第四代</div>
+      <div class="gen-icon">🏠</div>
+      <h4>设备齐全，舒适但被动</h4>
+      <p>第四代住宅标配：地暖、新风、中央空调，<br>硬件到位，住着确实舒服。<br>但所有设备<strong>各自独立，需要人手动操控</strong>，<br>房子本身不会主动响应环境变化。</p>
+    </div>
+    <div class="gen-arrow-box">
+      <div class="gen-arrow">→</div>
+      <div class="gen-leap">升级</div>
+    </div>
+    <div class="gen-card gen-new">
+      <div class="gen-label">第五代</div>
+      <div class="gen-icon">🧠</div>
+      <h4>房子有了"脑子"</h4>
+      <p>在第四代基础上加入物联网和传感器：<br>传感器就像房子的"神经"，ESP32 就是"大脑"。<br>天热了？风扇自己开。<br>空气闷了？自动换气。<br><strong>你什么都不用管，房子帮你搞定。</strong></p>
+    </div>
   </div>
 
   <!-- 两张核心图片 -->
